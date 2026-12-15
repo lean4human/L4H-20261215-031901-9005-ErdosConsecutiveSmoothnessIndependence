@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-031901-9005-ErdosConsecutiveSmoothnessIndependence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "ebea8743ff99bf89ddbfb4ead8aefc7141cbca3b7a346aab8419b974952466a4",
+      "source": {
+        "revision": "baefcc5e98bf589f6d2bf7f3a77c3f152d94eb3e",
+        "path": "README.md",
+        "sha256": "d8433480cbf294a6eab16a5ad7353c5478fe80ebc05ecf095adda43399fe65be",
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "p. 25, the independence conjecture immediately before equation (1).",
+        "prior_credit": "The classical marginal law is due to Dickman, Ramaswami and de Bruijn. Teräväinen proved the logarithmic product law. Wang proved a conditional ordinary product law. OpenAI’s Theorem 1.1 and the marginal and continuity arguments in section 11 give the ordinary answer via exponent squeezing."
+      },
+      "reading": {
+        "en": {
+          "statement": "For each integer $m\\ge2$, let $P(m)$ be its largest prime factor. For positive real numbers $\\alpha,\\beta$, set $A_\\alpha=\\{n\\in\\mathbb{N}:n\\ge2,\\ P(n)<n^\\alpha\\}$ and $B_\\beta=\\{n\\in\\mathbb{N}:n\\ge2,\\ P(n+1)<(n+1)^\\beta\\}$. Write $d(S)$ for the natural density of a set $S$ when the following limit exists.\n\n$$d(S)=\\lim_{X\\to\\infty}\\frac{\\#\\{n\\in S:2\\le n\\le X\\}}{X},\\qquad X\\in\\mathbb{R}.$$\n\nAre these two events asymptotically independent for every such pair of exponents? This asks whether both marginal densities exist and the joint density exists with\n\n$$d(A_\\alpha\\cap B_\\beta)=d(A_\\alpha)d(B_\\beta)$$\n\nThe classical marginal law identifies the predicted product as $D(\\alpha)D(\\beta)$, where $D(t)=\\rho(1/t)$ for $0<t<1$, $D(t)=1$ for $t\\ge1$, and $\\rho$ is the Dickman–de Bruijn function.",
+          "title": "Asymptotic independence of the smoothness of consecutive integers",
+          "value": "Formalize the product identity for the two marginal natural densities using the separate moving bases in Erdős’s independence question."
+        },
+        "zh": {
+          "statement": "对整数 $m\\ge2$，记 $P(m)$ 为它的最大素因子。给定正实数 $\\alpha,\\beta$，令 $A_\\alpha=\\{n\\in\\mathbb{N}:n\\ge2,\\ P(n)<n^\\alpha\\}$，$B_\\beta=\\{n\\in\\mathbb{N}:n\\ge2,\\ P(n+1)<(n+1)^\\beta\\}$。下列极限存在时，记集合 $S$ 的自然密度为 $d(S)$。\n\n$$d(S)=\\lim_{X\\to\\infty}\\frac{\\#\\{n\\in S:2\\le n\\le X\\}}{X},\\qquad X\\in\\mathbb{R}.$$\n\n对每一对这样的指数，这两个事件是否渐近独立？也就是说，两个边缘自然密度和联合自然密度是否都存在，并满足\n\n$$d(A_\\alpha\\cap B_\\beta)=d(A_\\alpha)d(B_\\beta)$$\n\n经典边缘分布定律将这个乘积写成 $D(\\alpha)D(\\beta)$。其中 $0<t<1$ 时 $D(t)=\\rho(1/t)$，$t\\ge1$ 时 $D(t)=1$，而 $\\rho$ 是迪克曼–德布鲁因函数。",
+          "title": "相邻整数光滑性的渐近独立性",
+          "value": "用埃尔德什独立性问句中的两个移动底数，形式化联合自然密度等于两个边缘自然密度乘积的断言。"
+        }
+      }
+    }
+  }
 }

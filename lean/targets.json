@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "ebea8743ff99bf89ddbfb4ead8aefc7141cbca3b7a346aab8419b974952466a4",
-      "source": {
-        "revision": "ac6ea678dc97de16cf29d3ab2e26672916321823",
-        "path": "README.md",
-        "sha256": "563a82667e6c8f2d3ce116d81ab614dd64afe2137a13c98ca0fb12d2f0ce5c38",
-        "authors": [
-          "Paul Erdős"
-        ],
-        "locator": "p. 25, the independence conjecture immediately before equation (1).",
-        "prior_credit": "The classical marginal law is due to Dickman, Ramaswami and de Bruijn. Teräväinen proved the logarithmic product law. Wang proved a conditional ordinary product law. OpenAI’s Theorem 1.1 and the marginal and continuity arguments in section 11 give the ordinary answer via exponent squeezing."
-      },
       "reading": {
         "en": {
           "statement": "For each integer $m\\ge2$, let $P(m)$ be its largest prime factor. For positive real numbers $\\alpha,\\beta$, set $A_\\alpha=\\{n\\in\\mathbb{N}:n\\ge2,\\ P(n)<n^\\alpha\\}$ and $B_\\beta=\\{n\\in\\mathbb{N}:n\\ge2,\\ P(n+1)<(n+1)^\\beta\\}$. Write $d(S)$ for the natural density of a set $S$ when the following limit exists.\n\n$$d(S)=\\lim_{X\\to\\infty}\\frac{\\#\\{n\\in S:2\\le n\\le X\\}}{X},\\qquad X\\in\\mathbb{R}.$$\n\nAre these two events asymptotically independent for every such pair of exponents? This asks whether both marginal densities exist and the joint density exists with\n\n$$d(A_\\alpha\\cap B_\\beta)=d(A_\\alpha)d(B_\\beta)$$\n\nThe classical marginal law identifies the predicted product as $D(\\alpha)D(\\beta)$, where $D(t)=\\rho(1/t)$ for $0<t<1$, $D(t)=1$ for $t\\ge1$, and $\\rho$ is the Dickman–de Bruijn function.",
@@ -35,7 +23,43 @@
           "title": "相邻整数光滑性的渐近独立性",
           "value": "用埃尔德什独立性问句中的两个移动底数，形式化联合自然密度等于两个边缘自然密度乘积的断言。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "任一指数大于一时对应事件处处成立。在一处仅排除该分量为素数的样本，其相对计数趋零，亦可用 D(t) 在一处连续从下夹逼。零不属本站题的正指数定义域，1978 年闭区间端点另由边缘律处理。",
+        "correspondence": {
+          "conclusion": "每对指数均有两个实数边缘密度 d₁、d₂，联合事件的同类极限存在且值为 d₁d₂。",
+          "correspondence": "把两个边缘和交集的自然密度分别展开为趋于邻域的实数极限，即得到 Target.lean 第 19–25 行。反向由实数极限唯一性认出两个见证为边缘密度。",
+          "definitions": "P 是最大素因子。样本为自然数 n 且 2≤n≤X。两个事件由各自底数的严格阈值定义，频率由符合谓词的计数除以实数 X 得到。",
+          "hypotheses": "α 与 β 在每次取极限前任取并固定，为严格正的实数。第二个最大素因子的自变量为同一 n 的后继。",
+          "reviewer": "site-review-uRfvSafFowB33-cZNcRfBfZCYjelclTNtpHaanURl9E",
+          "scope": "本题对照式（1）前的独立性猜想。式（1）后关于密度存在及无穷性的提问、Bloom 索引措辞、1978 年固定截点上尾猜想和固定书面解答的范围均在来源核查中交代。",
+          "source_statement": "Paul Erdős，Er76d 印本第 25 页，含 “It seems certain that the events” 的段落，定位在式（1）之前。正向命题采用 P(n)<n^α 与 P(n+1)<(n+1)^β。"
+        },
+        "dependencies": "冻结 Target.lean 导入 Mathlib，内容审查以固定源码和实数极限的数学对应为依据。书面解答与上游 Lean 声明有独立的引文。站内目标准入、证明桥接和内核回执需由题仓 CI 核验。",
+        "domains": "自然数 n 自二起计数，X 遍历趋于正无穷的实数。α、β 遍历正实数，允许等于一及大于一。两边缘见证为实数。",
+        "evidence": {
+          "audit_sha256": "5cab700e60f401e4759327dc524b1be40a6122cfb99418a3ef8557c61ccd52c9",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9718c02836d22a3b3746e6cc04ffdb53a00fa8653d199478056fb00ebb83428d"
+        },
+        "nonvacuity": "正指数的狄克曼边缘值严格为正。乘积律会给出正联合密度，对每对指数和每个整数下界都能找到更大的满足者。区间内严格比较可以改变具体样本的归类。",
+        "preparer": "site-publication-ac6ea678dc97de16cf29d3ab2e26672916321823",
+        "reviewer": "site-review-uRfvSafFowB33-cZNcRfBfZCYjelclTNtpHaanURl9E",
+        "source_sha256": "563a82667e6c8f2d3ce116d81ab614dd64afe2137a13c98ca0fb12d2f0ce5c38",
+        "target_digest": "ebea8743ff99bf89ddbfb4ead8aefc7141cbca3b7a346aab8419b974952466a4"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "p. 25, the independence conjecture immediately before equation (1).",
+        "path": "README.md",
+        "prior_credit": "The classical marginal law is due to Dickman, Ramaswami and de Bruijn. Teräväinen proved the logarithmic product law. Wang proved a conditional ordinary product law. OpenAI’s Theorem 1.1 and the marginal and continuity arguments in section 11 give the ordinary answer via exponent squeezing.",
+        "revision": "ac6ea678dc97de16cf29d3ab2e26672916321823",
+        "sha256": "563a82667e6c8f2d3ce116d81ab614dd64afe2137a13c98ca0fb12d2f0ce5c38"
+      },
+      "state": "ready",
+      "target_digest": "ebea8743ff99bf89ddbfb4ead8aefc7141cbca3b7a346aab8419b974952466a4"
     }
   }
 }

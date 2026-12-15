@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Exponent one and all larger exponents are included. Exponent zero belongs to the boundary of the separate 1978 formulation.",
+      "clause": "positive-real-exponents",
+      "conclusion": "For each admissible pair, lines 21–25 require both marginal density limits and the joint product limit.",
+      "definitions": "Line 20 uses real order for 0 < a and 0 < b. The counting range in line 8 enforces n ≥ 2 for each occurrence.",
+      "dependencies": "The domain is implemented by natural-number finset endpoints and real exponentiation from Mathlib.",
+      "hypotheses": "Only positivity is imposed on the exponents. The first counted integer is two so P is defined on either input.",
+      "nonvacuity": "Positive pairs include a = b = 1/2 and a = b = 1. The statement covers events with genuine arithmetic content.",
+      "quantifiers": "The target universally quantifies two independently chosen real exponents before choosing their marginal density witnesses.",
+      "scope_and_credit": "Paul Erdős states positivity explicitly just after equation (1). The index foregrounds the interior pair for its existence question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At a = 1 the strict event excludes primes. For a > 1 the inequality holds at every counted n since P(n) ≤ n.",
+      "clause": "first-strict-event",
+      "conclusion": "The first marginal counts exactly the n satisfying P(n) < n raised to a, with equality excluded.",
+      "definitions": "The real cast of n.maxPrimeFac gives the largest prime factor of n as a real number and the real power has base n.",
+      "dependencies": "Nat.maxPrimeFac, its real cast, and real exponentiation specify the event in lines 13–14.",
+      "hypotheses": "The density definition restricts the input to n ≥ 2, which ensures that the base is positive and P(n) is defined.",
+      "nonvacuity": "At a = 1 the event holds for composites such as n = 4 and fails at n = 2, so strictness is meaningful.",
+      "quantifiers": "For each positive real a, the first event is evaluated at every natural n in the counting interval.",
+      "scope_and_credit": "The first comparison agrees with both the prose independence question and the first comparison of printed equation (1).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At b = 1 the event excludes prime successors. A shift of the single-variable counting range changes at most two terms.",
+      "clause": "second-strict-event",
+      "conclusion": "The second event is exactly P(n + 1) < (n + 1) raised to b and keeps the strict comparison.",
+      "definitions": "Line 17 takes the largest prime factor of n + 1 and also raises the real cast of n + 1 to the power b.",
+      "dependencies": "The addition is performed in the naturals before casting to the reals for exponentiation in line 17.",
+      "hypotheses": "All sampled n are at least two, so the successor is at least three and both bases used in the question are positive.",
+      "nonvacuity": "At b = 1, n = 3 contributes because P(4) = 2 is below 4, and n = 2 fails because P(3) = 3.",
+      "quantifiers": "For each positive real b, the second predicate tests the successor for the same sampled natural integer n.",
+      "scope_and_credit": "The prose immediately before equation (1) supplies this base. The displayed equation instead prints n for the second power.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Changing the convention at the omitted value n = 1 affects at most one summand and has zero limiting effect.",
+      "clause": "ordinary-natural-density",
+      "conclusion": "The existence of natural density is expressed by convergence to a real witness in the neighborhood filter.",
+      "definitions": "Lines 6–11 divide the filtered cardinality of the inclusive interval from 2 to Nat.floor X by X itself.",
+      "dependencies": "Finset.Icc and its cardinality implement the count. The real atTop and neighborhood filters implement ordinary convergence.",
+      "hypotheses": "For all sufficiently large X, the natural floor selects exactly the integer points 2 ≤ n ≤ X.",
+      "nonvacuity": "For the whole counting interval the normalized count tends to one. A finite set has normalized count tending to zero.",
+      "quantifiers": "For any predicate S and candidate real limit d, the limit ranges over all real X tending to positive infinity.",
+      "scope_and_credit": "The manuscript gives the ordinary unweighted limit explicitly. The logarithmic density in Teräväinen's Theorem 1.14 is background.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When an exponent is at least one its marginal has density one and the normalized proportion of excluded n tends to zero.",
+      "clause": "joint-product",
+      "conclusion": "Uniqueness of real limits gives equivalence to defining the three densities and asserting that the joint equals the product.",
+      "definitions": "The pointwise conjunction of the two events represents their intersection, and d₁ times d₂ is the joint limit witness.",
+      "dependencies": "The frozen target uses Mathlib definitions. The fixed written proof identifies the witnesses via Dickman continuity and squeezing.",
+      "hypotheses": "Both witnesses are required to be actual natural densities for the separately based strict events, as in the prose question.",
+      "nonvacuity": "Classical Dickman marginals are positive for each positive exponent, so the product assertion implies infinitely many qualifying n.",
+      "quantifiers": "After any positive pair is chosen there exist two real witnesses, and all three convergence statements must hold simultaneously.",
+      "scope_and_credit": "Erdős posed independence in the prose on page 25. The fixed OpenAI result gives a positive written answer via the stated bridges.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9718c02836d22a3b3746e6cc04ffdb53a00fa8653d199478056fb00ebb83428d",
+  "repository": "lean4human/L4H-20261215-031901-9005-ErdosConsecutiveSmoothnessIndependence",
+  "reviewer_operation": "site-review-uRfvSafFowB33-cZNcRfBfZCYjelclTNtpHaanURl9E",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Er76d 印本第 25 页式（1）前明确猜想 P(n)<n^α 与 P(n+1)<(n+1)^β 渐近独立。冻结稿第 5–13、39–47 行和 Target.lean 第 6–25 行将该猜想完整写成对每一对正实指数都存在两个边缘自然密度、联合自然密度趋于其积。实数极限唯一，因此这与正文所指的乘积律双向等价。经典边缘律还使这个断言等价于联合极限等于 D(α)D(β)，并因 D(t)>0（t>0）而推出无穷性。原刊式（1）另用 n^β，随后明确说连其密度存在、甚至对每一对正实指数都有无穷多个解亦未能证明。后两个断言是原文提到的较弱问题，保留各自的量词和底数。冻结稿以题名和精确出处锁定前一问句。",
+  "source_digest": "563a82667e6c8f2d3ce116d81ab614dd64afe2137a13c98ca0fb12d2f0ce5c38",
+  "target_id": "proposition"
+}
